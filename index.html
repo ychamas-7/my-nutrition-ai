@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#087e60"><title>My Nutrition AI</title><style>body{font:16px system-ui;background:#f1f6f3;color:#17382d;margin:0}main{max-width:600px;margin:auto;padding:20px 16px 100px}h1{font-size:26px}section{background:white;border-radius:18px;padding:18px;margin:12px 0}button,input,select,textarea{font:inherit;padding:12px;border:1px solid #cbdad2;border-radius:12px;box-sizing:border-box}input,select,textarea{width:100%;margin:6px 0}button{background:#087e60;color:white;border:0;cursor:pointer}nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:center;gap:5px;padding:12px 8px calc(12px + env(safe-area-inset-bottom))}nav button{font-size:13px}small{color:#52665e}article{padding:12px 0;border-bottom:1px solid #ddd} .muted{background:#e5eee9;color:#17382d}
 :root{color-scheme:light;--ink:#173531;--paper:#f5f7f3;--line:#dce5dc;--accent:#206653}body{background:var(--paper);color:var(--ink)}main{max-width:760px;padding:22px 18px 116px}header{display:flex;align-items:center;justify-content:space-between;gap:16px}header h1{font-size:20px;letter-spacing:-.04em;margin:0}.datebar{display:flex;align-items:center;gap:14px;margin:24px 0 12px}.datebar label{font-weight:700}.datebar input{width:auto;background:white}section{border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 3px 12px #17353108}h2,h3{letter-spacing:-.035em;margin:0 0 10px}h2{font-size:25px}.hero{background:#173d36;color:#fff;padding:24px}.hero p,.hero small{color:#e2ede4}.hero button{background:#e4f4cd;color:#173d36}.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.spread{justify-content:space-between}.metrics,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metrics{margin:16px 0}.metric{background:#ffffff15;border:1px solid #ffffff30;border-radius:14px;padding:10px}.metric strong{display:block;font-size:18px}.metric small{display:block}.meal-grid{display:grid;gap:12px}.meal-grid section{margin:0}.empty{color:#52665e;margin:6px 0}.sheet{scroll-margin-top:10px}.guide-item:last-child{border:0}article p{white-space:pre-wrap;overflow-wrap:anywhere}label{display:block}button{background:var(--accent);font-weight:650}.muted{background:#e7eee6}nav{gap:3px;border-top:1px solid var(--line);padding-inline:4px}nav button{background:transparent;color:var(--ink);padding:10px 7px}nav button[aria-current=page]{background:#e2efdc;color:#164b39}button:focus-visible,a:focus-visible{outline:3px solid #599772;outline-offset:2px}@media(min-width:600px){.meal-grid{grid-template-columns:1fr 1fr}.metrics,.fields{grid-template-columns:repeat(4,minmax(0,1fr))}nav button{padding-inline:16px}}
-</style><main><header><h1>🌿 My Nutrition AI</h1><button class="muted" onclick="toggleLanguage()" id="lang">العربية</button></header><div class="datebar"><label for="day">Diary date</label><input type="date" id="day" required></div><div id="view"><section><h2>Welcome to My Nutrition AI</h2><p>If this message stays visible, open the hosted application in Safari rather than Files preview. JavaScript is required for the diary.</p></section></div><noscript><p>JavaScript is disabled or unavailable in this preview.</p></noscript></main><nav aria-label="Main navigation"><button data-page="home" onclick="go('home')">Today</button><button data-page="food" onclick="go('food')">Diary</button><button data-page="guide" onclick="go('guide')">Food Guide</button><button data-page="move" onclick="go('move')">Activity</button><button data-page="reports" onclick="go('reports')">History</button></nav><script>
+.quick-search{background:#edf3e9;padding:12px;border-radius:14px;margin-bottom:16px}.quick-result{width:100%;text-align:start;margin:3px 0}.quick-result small{display:block;margin-top:4px}.quick-result span{margin-inline-start:8px}#mealStatus:empty{display:none}</style><main><header><h1>🌿 My Nutrition AI</h1><button class="muted" onclick="toggleLanguage()" id="lang">العربية</button></header><div class="datebar"><label for="day">Diary date</label><input type="date" id="day" required></div><div id="view"><section><h2>Welcome to My Nutrition AI</h2><p>If this message stays visible, open the hosted application in Safari rather than Files preview. JavaScript is required for the diary.</p></section></div><noscript><p>JavaScript is disabled or unavailable in this preview.</p></noscript></main><nav aria-label="Main navigation"><button data-page="home" onclick="go('home')">Today</button><button data-page="food" onclick="go('food')">Diary</button><button data-page="guide" onclick="go('guide')">Food Guide</button><button data-page="move" onclick="go('move')">Activity</button><button data-page="reports" onclick="go('reports')">History</button></nav><script>
 const $=id=>document.getElementById(id);let data;try{data=JSON.parse(localStorage.getItem('nutrition-v1'))||[]}catch{data=[]}let page='home';let arabic=false;try{arabic=localStorage.getItem("nutrition-lang")==="ar"}catch(e){}$('day').value=new Date().toLocaleDateString('en-CA');if(!$('day').value)$('day').value=new Date().toISOString().slice(0,10);$('day').onchange=render;function save(){try{localStorage.setItem('nutrition-v1',JSON.stringify(data))}catch{alert("Storage unavailable. Export your diary to keep a backup.")}render()}function go(p){page=p;render()} function toggleLanguage(){arabic=!arabic;try{localStorage.setItem("nutrition-lang",arabic?"ar":"en")}catch(e){}render()}function add(kind,category,description){if(!description.trim())return;data.push({id:Date.now(),date:$('day').value,kind,category,description});save()}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function list(rows){return rows.length?rows.map(r=>`<article><small>${esc(r.date)} · ${esc(r.category)}</small><p>${esc(r.description)}</p><button class=muted onclick="data=data.filter(x=>x.id!==${Number(r.id)});save()">Remove</button></article>`).join(''):'<p>No entries yet.</p>'}const meals=['Breakfast','Lunch','Dinner','Snacks'];const refs=[['Oats','13.2','10.1','6.5','Magnesium, iron, B1'],['Cooked chicken breast','31','0','3.6','B6, niacin, selenium'],['Cooked lentils','9','7.9','0.4','Folate, iron'],['Almonds','21.2','12.5','49.9','Vitamin E, magnesium'],['Broccoli','2.8','2.6','0.4','Vitamin C, K, folate'],['Guava','2.6','5.4','1','Vitamin C'],['Boiled eggs','12.6','0','10.6','B12, choline'],['Pumpkin seeds','30.2','6','49','Magnesium, zinc'],['Cooked chickpeas','8.9','7.6','2.6','Folate, iron'],['Plain whole milk yogurt','3.5','0','3.3','Calcium, B12'],['Cooked white rice','2.7','0.4','0.3','Manganese'],['Flaxseed','18.3','27.3','42.2','ALA omega-3, magnesium']];function reference(){let r=refs[Number($('ref').value)];$('facts').textContent=`Per 100 g: protein ${r[1]} g · fiber ${r[2]} g · fat ${r[3]} g. Sources of ${r[4]}. Approximate reference values.`}function report(){let d=$('day').value,p=$('period').value;let rows=data.filter(r=>{let diff=(new Date(d)-new Date(r.date))/86400000;return p==='Daily'?r.date===d:p==='Weekly'?diff>=0&&diff<7:r.date.slice(0,7)===d.slice(0,7)});$('history').innerHTML=list(rows)}function render(){renderView();translate()} function oldView(){let rows=data.filter(r=>r.date===$('day').value);let v=$('view');if(page==='ai')v.innerHTML=`<section><h2>Food assistant</h2><p>Describe a meal in English or Arabic. Copy your question into ChatGPT, where you can also attach a food photo.</p><textarea id=prompt placeholder="Describe your food"></textarea><button onclick="copyPrompt()">Copy AI question</button> <a href="https://chatgpt.com" target=_blank>Open ChatGPT</a><p id=status></p><small>AI is not embedded. Photos cannot establish exact ingredients or portions.</small></section>`;if(page==='move')v.innerHTML=`<section><h2>Activity diary</h2><select id=activity>${['Walking','Cycling','Swimming','Sports','Strength training','Stretching','Rest day','Other'].map(x=>`<option>${x}</option>`).join('')}</select><textarea id=activitynote placeholder="Activity, enjoyment, duration or recovery notes"></textarea><button onclick="add('activity',$('activity').value,$('activitynote').value)">Save activity</button></section><section>${list(rows.filter(r=>r.kind==='activity'))}</section>`;if(page==='reports'){v.innerHTML='<section><h2>History</h2><select id=period onchange=report()><option>Daily</option><option>Weekly</option><option>Monthly</option></select><div id=history></div><button onclick=exportData()>Export diary</button><p><label>Restore backup <input type="file" accept="application/json" onchange="restoreFile(this.files[0])"></label></p></section>';report()}}async function copyPrompt(){let t='Identify the ingredients and explain protein, fiber, fats, vitamins and mineral sources and balanced nourishment in this meal: '+$('prompt').value;try{await navigator.clipboard.writeText(t);$('status').textContent='Copied.'}catch{$('prompt').value=t;$('status').textContent='Select and copy the question manually.'}}function exportData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='nutrition-diary.json';a.click();URL.revokeObjectURL(a.href)}function translate(){document.documentElement.lang=arabic?'ar':'en';document.documentElement.dir=arabic?'rtl':'ltr';$('lang').textContent=arabic?'English':'العربية';const dict={'Today':'اليوم','Food Guide':'دليل الأغذية','Daily overview':'نظرة يومية','Home':'الرئيسية','Diary':'اليوميات','AI':'المساعد','Activity':'النشاط','Reports':'التقارير','Daily wellness':'العافية اليومية','Add a meal':'أضف وجبة','Food assistant':'مساعد الطعام','Meal diary':'يوميات الطعام','Save meal':'حفظ الوجبة','Food reference':'مرجع الأغذية','Breakfast':'الفطور','Lunch':'الغداء','Dinner':'العشاء','Snacks':'وجبات خفيفة','History':'السجل','Daily':'يومي','Weekly':'أسبوعي','Monthly':'شهري','Export diary':'تصدير السجل','Activity diary':'يوميات النشاط','Save activity':'حفظ النشاط','Remove':'حذف','No entries yet.':'لا توجد سجلات','Wellness notes':'ملاحظات العافية','Save note':'حفظ الملاحظة','Hydration':'الترطيب','Sleep':'النوم','Digestion':'الهضم'};document.querySelectorAll('nav button, #view h2,#view button,#view option,#view p').forEach(e=>{if(e.children.length===0){let t=e.textContent; if(arabic&&dict[t]){e.dataset.original=t;e.textContent=dict[t];if(e.tagName==='OPTION')e.value=t}else if(!arabic&&e.dataset.original)e.textContent=e.dataset.original}})}
 function restoreFile(file){if(!file)return;file.text().then(t=>{let a=JSON.parse(t);if(!Array.isArray(a)||!a.every(r=>r&&Number.isFinite(r.id)&&typeof r.date==='string'&&typeof r.description==='string'&&typeof r.category==='string'&&['meal','activity','wellness'].includes(r.kind)))throw Error('Invalid backup');if(confirm('Replace local diary with this backup?')){data=a;save()}}).catch(()=>alert('Could not read backup.'))}
 
@@ -29,6 +29,115 @@ function nutrientSummary(rows) {
     return '<div class="metric"><small>'+label+'</small><strong>'+(values.length?formatAmount(total)+' '+unit:'—')+'</strong><small>'+(target>0?'Target '+formatAmount(target)+' '+unit:'')+'</small></div>';
   }).join('')+'</div>';
 }
+
+const gulfMeals = [
+  ['Chicken machboos','مجبوس دجاج','majboos makboos kabsa كبسة مكبوس','Chicken with spiced rice.'],
+  ['Fish machboos','مجبوس سمك','majboos makboos fish rice كبسة سمك مكبوس','Fish with spiced rice.'],
+  ['Omani shuwa','الشواء العماني','shua shoa شواء شوا','Slow-cooked spiced meat.'],
+  ['Harees','هريس','harees haris هريس الهريس','Slow-cooked wheat and meat.'],
+  ['Chicken saloona','صالونة دجاج','salona saloona stew صالونة مرق دجاج','Chicken and vegetable stew.'],
+  ['Fish saloona','صالونة سمك','salona saloona stew صالونة مرق سمك','Fish and vegetable stew.'],
+  ['Mishkak','مشكاك','mishkak mashkak skewers مشكاك مشاكك','Grilled meat skewers.'],
+  ['Omani bread','خبز عماني','khubz khobz ragag regag خبز رقاق','Thin Omani flatbread.'],
+  ['Thareed','ثريد','thareed tharid fareed ثريد فريد','Flatbread soaked in stew.'],
+  ['Balaleet','بلاليط','balaleet balalit بلاليط بلاليت','Sweet spiced vermicelli, often served with egg.'],
+  ['Luqaimat','لقيمات','luqaimat logaimat lagaymat لقيمات لقمة القاضي','Fried dough bites with syrup.'],
+  ['Omani halwa','حلوى عمانية','halwa halva حلوى الحلوى حلوا','A traditional Omani sweet.'],
+  ['Dates','تمر','dates tamr khallas تمر رطب خلاص','Add the number or weight of dates you ate.'],
+  ['Karak tea','شاي كرك','karak chai milk tea شاي كرك','Add cup size and any sugar or milk.']
+];
+const referenceArabic = ['شوفان','صدر دجاج مطبوخ','عدس مطبوخ','لوز','بروكلي','جوافة','بيض مسلوق','بذور اليقطين','حمص مطبوخ','زبادي كامل الدسم','أرز أبيض مطبوخ','بذور الكتان'];
+const quickFoods = [...gulfMeals.map(([name,ar,aliases,note])=>({name,ar,aliases,note})),...refs.map((ref,index)=>({name:ref[0],ar:referenceArabic[index],aliases:'',note:'Approximate food reference per 100 g.',ref}))];
+let savedMeals = [];
+try {
+  const storedMeals = JSON.parse(localStorage.getItem('nutrition-saved-meals'));
+  if(Array.isArray(storedMeals)) savedMeals = storedMeals.filter(meal=>meal && Number.isFinite(meal.id) && typeof meal.description==='string' && typeof meal.category==='string');
+} catch {}
+function searchKey(text) {
+  return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').trim();
+}
+function nextMealId() {
+  return Math.max(Date.now(),...data.map(row=>Number.isFinite(row.id)?row.id+1:0),...savedMeals.map(row=>row.id+1));
+}
+function storeSavedMeals(mealsToSave) {
+  try { localStorage.setItem('nutrition-saved-meals',JSON.stringify(mealsToSave)); }
+  catch { alert('This browser could not save your meals.'); return false; }
+  savedMeals = mealsToSave;
+  return true;
+}
+function savedMealPanel() {
+  const heading=arabic?'الوجبات المحفوظة':'Saved meals';
+  const copy=arabic?'احفظ وجبة من اليوميات لإضافتها مرة أخرى بضغطة واحدة.':'Save a meal from your diary to log it again in one tap.';
+  const list=savedMeals.length?savedMeals.map((meal,index)=>'<article class="row spread"><div><strong>'+esc(meal.description)+'</strong><br><small>'+esc(meal.category)+'</small></div><div class="row"><button data-log-saved="'+index+'">'+(arabic?'سجّل الوجبة':'Log again')+'</button><button class="muted" data-remove-saved="'+index+'" aria-label="'+esc((arabic?'إزالة ':'Remove saved meal: ')+meal.description)+'">'+(arabic?'إزالة':'Remove saved')+'</button></div></article>').join(''):'<p class="empty">'+copy+'</p>';
+  return '<section><h2>'+heading+'</h2>'+list+'</section>';
+}
+function bindSavedMeals(rows) {
+  document.querySelectorAll('[data-save-meal]').forEach(button=>button.onclick=()=>{
+    const row=rows.find(meal=>meal.id===Number(button.dataset.saveMeal));
+    if(!row) return;
+    const duplicate=savedMeals.some(meal=>meal.category===row.category&&meal.description===row.description&&JSON.stringify(meal.nutrition||{})===JSON.stringify(row.nutrition||{}));
+    if(!duplicate&&!storeSavedMeals([...savedMeals,{id:nextMealId(),description:row.description,category:row.category,nutrition:row.nutrition||{}}])) return;
+    button.textContent=arabic?'تم الحفظ':'Saved';
+    button.disabled=true;
+    const panel=$('savedMealsPanel');
+    panel.innerHTML=savedMealPanel();
+    bindSavedMealPanel();
+  });
+  bindSavedMealPanel();
+}
+function bindSavedMealPanel() {
+  document.querySelectorAll('[data-log-saved]').forEach(button=>button.onclick=()=>{
+    const meal=savedMeals[Number(button.dataset.logSaved)];
+    if(!meal||!$('day').reportValidity()) return;
+    data.push({...meal,id:nextMealId(),date:$('day').value,kind:'meal'});
+    save();
+    $('mealStatus').textContent=(arabic?'تم تسجيل ':'Logged ')+meal.description;
+  });
+  document.querySelectorAll('[data-remove-saved]').forEach(button=>button.onclick=()=>{
+    if(storeSavedMeals(savedMeals.filter((meal,index)=>index!==Number(button.dataset.removeSaved)))) render();
+  });
+}
+function addQuickSearch(form) {
+  form.insertAdjacentHTML('afterbegin','<div class="quick-search"><label for="quickFoodSearch">'+(arabic?'بحث سريع عن الطعام':'Quick Add food search')+'</label><input id="quickFoodSearch" type="search" dir="auto" placeholder="Machboos / مجبوس" autocomplete="off"><div id="quickFoodResults" aria-live="polite"></div><div id="quickFoodPortion"></div></div>');
+  const search=$('quickFoodSearch');
+  const results=$('quickFoodResults');
+  const portion=$('quickFoodPortion');
+  search.oninput=()=>{
+    portion.replaceChildren();
+    const query=searchKey(search.value);
+    if(!query) {results.replaceChildren();return;}
+    const terms=query.split(/\s+/);
+    const matches=quickFoods.filter(food=>terms.every(term=>searchKey([food.name,food.ar,food.aliases].join(' ')).includes(term))).slice(0,8);
+    results.innerHTML=matches.length?matches.map((food,index)=>'<button type="button" class="muted quick-result" data-quick-food="'+index+'"><strong>'+food.name+'</strong> <span lang="ar">'+food.ar+'</span><small>'+food.note+'</small></button>').join(''):'<p>'+ (arabic?'لا توجد نتائج. يمكنك إدخال وصف الوجبة.':'No matches. You can enter a meal description below.')+'</p>';
+    results.querySelectorAll('[data-quick-food]').forEach(button=>button.onclick=()=>{
+      const food=matches[Number(button.dataset.quickFood)];
+      const description=$('mealDescription');
+      description.value=arabic?food.ar:food.name;
+      search.value=description.value;
+      results.replaceChildren();
+      nutrients.forEach(([key])=>{$('entry-'+key).value='';});
+      if(!food.ref) {
+        portion.textContent=arabic?'أضف وصف الحصة. تختلف القيم الغذائية حسب الوصفة.':'Add your portion below. Nutrition varies by recipe, so amounts are left blank.';
+        description.focus();
+        return;
+      }
+      portion.innerHTML='<label>'+(arabic?'الكمية بالغرام':'Portion in grams')+'<input id="quickFoodGrams" type="number" min="1" step="any" value="100" inputmode="decimal" required></label>';
+      const grams=$('quickFoodGrams');
+      const updatePortion=()=>{
+        const weight=grams.valueAsNumber;
+        const valid=Number.isFinite(weight)&&weight>0;
+        description.value=(arabic?food.ar:food.name)+(valid?' · '+weight+' g':'');
+        ['protein','fiber','fat'].forEach((key,index)=>{$('entry-'+key).value=valid?Number((Number(food.ref[index+1])*weight/100).toFixed(1)):'';});
+      };
+      grams.oninput=updatePortion;
+      form.querySelector('details').open=true;
+      updatePortion();
+      grams.focus();
+    });
+  };
+  search.focus();
+}
+
 function mealCards(rows) {
   const groups = [...new Set([...meals,...rows.map(row=>row.category)])];
   return '<div class="meal-grid">'+groups.map((category,index) => {
@@ -38,7 +147,7 @@ function mealCards(rows) {
 }
 function mealEntry(row) {
   const amounts = nutrients.filter(([key])=>hasAmount(row.nutrition && row.nutrition[key])).map(([key,label,unit])=>label+' '+formatAmount(row.nutrition[key])+' '+unit).join(' · ');
-  return '<article><p>'+esc(row.description)+'</p>'+(amounts?'<small>'+amounts+'</small>':'')+'<div class="row"><button class="muted" data-edit-meal="'+Number(row.id)+'">Edit</button><button class="muted" data-remove-meal="'+Number(row.id)+'">Remove</button></div></article>';
+  return '<article><p>'+esc(row.description)+'</p>'+(amounts?'<small>'+amounts+'</small>':'')+'<div class="row"><button class="muted" data-edit-meal="'+Number(row.id)+'">Edit</button><button class="muted" data-save-meal="'+Number(row.id)+'">'+(arabic?'احفظ للتكرار':'Save for repeat')+'</button><button class="muted" data-remove-meal="'+Number(row.id)+'">Remove</button></div></article>';
 }
 function mealEditor(category, entry) {
   $('mealEditor').hidden = false;
@@ -52,11 +161,11 @@ function mealEditor(category, entry) {
     event.preventDefault();
     const description=$('mealDescription').value.trim();
     if(!description || !$('day').reportValidity()) return;
-    const record={id:entry?entry.id:Date.now(),date:$('day').value,kind:'meal',category:$('mealCategory').value,description,nutrition:readAmounts('entry-')};
+    const record={id:entry?entry.id:nextMealId(),date:$('day').value,kind:'meal',category:$('mealCategory').value,description,nutrition:readAmounts('entry-')};
     if(entry) data=data.map(row=>row===entry?record:row); else data.push(record);
     save();
   };
-  $('mealDescription').focus();
+  if(entry) $('mealDescription').focus(); else addQuickSearch(form);
 }
 function renderView() {
   document.querySelectorAll('nav button').forEach(button=>{
@@ -76,7 +185,8 @@ function renderView() {
   if(page!=='home'&&page!=='food') { oldView(); return; }
   const rows=data.filter(row=>row.date===$('day').value);
   const mealRows=rows.filter(row=>row.kind==='meal');
-  $('view').innerHTML=(page==='home'?'<section class="hero"><div class="row spread"><h2>Daily overview</h2><button id="addMeal">+ Add meal</button></div><p>Intake from meals with amounts entered.</p>'+nutrientSummary(mealRows)+'<button id="openTargets">Edit daily targets</button></section><section id="targetEditor" class="sheet" hidden><form id="targetForm"><h2>Daily targets</h2><p>Enter your own targets. Leave any field blank to skip it.</p>'+numberFields(targets,'target-')+'<button type="submit">Save targets</button></form></section>':'<section class="row spread"><h2>Meal diary</h2><button id="addMeal">+ Add meal</button></section>')+'<section id="mealEditor" class="sheet" hidden><form id="mealForm"></form></section>'+mealCards(mealRows)+(page==='home'?'<section><h2>Wellness notes</h2><label>Topic<select id="well"><option>Hydration</option><option>Sleep</option><option>Digestion</option></select></label><label>Note<textarea id="note"></textarea></label><button onclick="add(\'wellness\',$(\'well\').value,$(\'note\').value)">Save note</button>'+list(rows.filter(row=>row.kind!=='meal'))+'</section>':'');
+  $('view').innerHTML=(page==='home'?'<section class="hero"><div class="row spread"><h2>Daily overview</h2><button id="addMeal">+ Add meal</button></div><p>Intake from meals with amounts entered.</p>'+nutrientSummary(mealRows)+'<button id="openTargets">Edit daily targets</button></section><section id="targetEditor" class="sheet" hidden><form id="targetForm"><h2>Daily targets</h2><p>Enter your own targets. Leave any field blank to skip it.</p>'+numberFields(targets,'target-')+'<button type="submit">Save targets</button></form></section>':'<section class="row spread"><h2>Meal diary</h2><button id="addMeal">+ Add meal</button></section>')+'<section id="mealEditor" class="sheet" hidden><form id="mealForm"></form></section>'+'<p id="mealStatus" role="status"></p>'+mealCards(mealRows)+'<div id="savedMealsPanel">'+savedMealPanel()+'</div>'+(page==='home'?'<section><h2>Wellness notes</h2><label>Topic<select id="well"><option>Hydration</option><option>Sleep</option><option>Digestion</option></select></label><label>Note<textarea id="note"></textarea></label><button onclick="add(\'wellness\',$(\'well\').value,$(\'note\').value)">Save note</button>'+list(rows.filter(row=>row.kind!=='meal'))+'</section>':'');
+  bindSavedMeals(mealRows);
   $('addMeal').onclick=()=>mealEditor(meals[0]);
   const groups=[...new Set([...meals,...mealRows.map(row=>row.category)])];
   document.querySelectorAll('[data-meal-group]').forEach(button=>button.onclick=()=>mealEditor(groups[Number(button.dataset.mealGroup)]));
